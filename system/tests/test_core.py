@@ -4,7 +4,7 @@ import json
 
 from fastapi.testclient import TestClient
 
-from conftest import first_sku
+from conftest import DATA_JS, first_sku
 
 
 def test_auth_required_and_login(env):
@@ -20,8 +20,10 @@ def test_auth_required_and_login(env):
 
 
 def test_products_imported(env):
+    from tmt.services.catalog import parse_data_js
+    want = parse_data_js(DATA_JS.read_text(encoding="utf-8"))["products"]
     ps = env.c.get("/api/products", params={"limit": 1000}).json()
-    assert len(ps) == 100
+    assert len(ps) == len(want) >= 100
     assert all(p["price"] > 0 and p["image"].startswith("https://tmt-craft.com/") for p in ps)
 
 
