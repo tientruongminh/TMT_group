@@ -168,6 +168,24 @@ def update_product(sku: str, price: int | None = None, cost: int | None = None, 
 
 
 @mcp.tool()
+def create_product(sku: str, name: str, price: int, category: Literal["tt", "dc", "cn", "mh", "lv"],
+                   description: str | None = None, name_en: str | None = None, cost: int | None = None,
+                   personalizable: bool = False, image: str | None = None, active: bool = True) -> dict:
+    """Add a new product to the CRM catalog. sku: lowercase slug, must not exist yet (use update_product to change one).
+    price/cost in VND. category: tt=Trang trí, dc=Đồ chơi, cn=Cá nhân hóa, mh=Mô hình, lv=Góc làm việc.
+    Note: the public website lists products from its own js/data.js; adding here does not show it on the site."""
+    cur = call("GET", f"/api/products/{sku}")
+    if "error" not in cur:
+        return {"error": f"SKU '{sku}' đã tồn tại ({cur.get('name')}); dùng update_product để sửa", "status": 409}
+    if cur.get("status") != 404:
+        return cur
+    r = call("POST", "/api/products/import", {"products": [{
+        "sku": sku, "name": name, "name_en": name_en, "price": price, "cost": cost, "category": category,
+        "description": description, "personalizable": int(personalizable), "image": image, "active": int(active)}]})
+    return r if "error" in r else call("GET", f"/api/products/{sku}")
+
+
+@mcp.tool()
 def create_post(channels: list[Literal["facebook", "instagram", "pinterest"]], body: str | None = None,
                 product_sku: str | None = None, image_url: str | None = None, link: str | None = None,
                 title: str | None = None, scheduled_at: str | None = None, publish_now: bool = False) -> dict:
