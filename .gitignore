@@ -1,0 +1,12 @@
+# Bảng giá vốn & công thức tính giá — dữ liệu nội bộ, không public
+docs/
+tools/
+# Python / runtime
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.db-*
+.env
+*.env

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p:domain_verify" content="79a9469563c92fbf874c7a091ae253fb"/>
+<title>TMT Craft — Đồ trang trí, đồ chơi & mô hình in 3D cá nhân hóa</title>
+<meta name="description" content="Xưởng in 3D theo yêu cầu: đồ trang trí, đồ chơi khớp cử động, quà khắc tên và mô hình trưng bày. In theo đơn, giao toàn quốc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#app">Bỏ qua điều hướng</a>
+<div class="promo" id="promo"></div>
+<header class="header">
+  <div class="wrap header-row">
+    <a class="logo" href="#/" aria-label="TMT Craft — trang chủ">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 15.5 4.6 21.2a1.2 1.2 0 0 0 0 2.2L14.9 28.5a2.5 2.5 0 0 0 2.2 0l10.3-5.1a1.2 1.2 0 0 0 0-2.2z" fill="#FF6B4A"/><path d="M16 9.5 4.6 15.2a1.2 1.2 0 0 0 0 2.2l10.3 5.1a2.5 2.5 0 0 0 2.2 0l10.3-5.1a1.2 1.2 0 0 0 0-2.2z" fill="#14171A"/><path d="M14.9 3.5 4.6 8.6a1.2 1.2 0 0 0 0 2.2l10.3 5.1a2.5 2.5 0 0 0 2.2 0l10.3-5.1a1.2 1.2 0 0 0 0-2.2L17.1 3.5a2.5 2.5 0 0 0-2.2 0z" fill="#2B4BFF"/></svg>
+      <span>TMT<b>Craft</b></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Danh mục"></nav>
+    <form class="search" id="search" role="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Tìm rồng khớp, móc khóa tên…" aria-label="Tìm sản phẩm" autocomplete="off">
+    </form>
+    <button class="lang" id="lang" type="button"></button>
+    <a class="cart-btn" href="#/cart" aria-label="Giỏ hàng">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg>
+      <span>Giỏ hàng</span><b id="cart-count" hidden>0</b>
+    </a>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<section class="slogan" id="slogan"></section>
+<footer class="footer" id="footer"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

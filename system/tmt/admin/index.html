@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TMT Craft · Quản trị</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="card">
+    <div class="brand"><span class="mark"></span>TMT Craft</div>
+    <h1>Đăng nhập quản trị</h1>
+    <label>Tên đăng nhập<input name="username" autocomplete="username" required></label>
+    <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr"></p>
+    <button class="btn primary">Đăng nhập</button>
+  </form>
+</div>
+<div id="app" class="shell" hidden>
+  <aside class="side">
+    <div class="brand"><span class="mark"></span>TMT Craft</div>
+    <nav id="nav">
+      <a href="#/">Tổng quan</a>
+      <a href="#/inbox">Hộp thư <b id="unread" class="pill" hidden></b></a>
+      <a href="#/orders">Đơn hàng</a>
+      <a href="#/customers">Khách hàng</a>
+      <a href="#/products">Sản phẩm</a>
+      <a href="#/posts">Đăng bài</a>
+      <a href="#/tasks">Việc cần làm</a>
+      <a href="#/channels">Kênh kết nối</a>
+      <a href="#/settings">Cài đặt</a>
+    </nav>
+    <div class="me"><span id="meName"></span><button id="logout" class="link">Đăng xuất</button></div>
+  </aside>
+  <main id="view" class="main"></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
